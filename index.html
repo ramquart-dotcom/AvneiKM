@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>אבני ק"מ</title>
+  <meta name="theme-color" content="#0b57d0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content='אבני ק"מ'>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" dir="ltr" aria-label="מפה"></div>
+
+  <header id="topbar">
+    <form id="search" autocomplete="off">
+      <input id="road" type="text" inputmode="numeric" maxlength="5" placeholder="כביש" aria-label="מספר כביש" required>
+      <input id="km" type="text" inputmode="decimal" maxlength="7" placeholder='ק"מ' aria-label="קילומטר" required>
+      <button type="submit" id="searchBtn">חיפוש</button>
+    </form>
+    <div id="row">
+      <span id="status" role="status">מחפש GPS...</span>
+      <label class="switch">
+        <input id="layerToggle" type="checkbox" checked>
+        <span class="track" aria-hidden="true"></span>
+        <span>אבני ק"מ</span>
+      </label>
+    </div>
+    <div id="layerNote" role="status" hidden></div>
+  </header>
+
+  <div id="toast" role="alert" hidden></div>
+
+  <div id="fabs">
+    <button id="wakeBtn" class="fab" type="button" aria-pressed="false" aria-label="השאר מסך דולק">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg>
+    </button>
+    <button id="locateBtn" class="fab" type="button" aria-pressed="true" aria-label="מרכז על המיקום שלי">
+      <svg viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></svg>
+    </button>
+  </div>
+
+  <section id="sheet" hidden aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button id="sheetClose" type="button" aria-label="סגור">✕</button>
+    </div>
+    <dl id="sheetBody"></dl>
+    <div class="sheet-actions">
+      <a id="navWaze" target="_blank" rel="noopener">Waze</a>
+      <a id="navGoogle" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
